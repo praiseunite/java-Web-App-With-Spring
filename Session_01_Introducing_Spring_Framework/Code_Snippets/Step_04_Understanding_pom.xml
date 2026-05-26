@@ -1,0 +1,107 @@
+<!-- ============================================================
+     SNIPPET 04: The pom.xml — Your Project's Shopping List
+     ============================================================
+     This is the Maven Project Object Model file.
+     
+     Think of it as the ingredients list for a recipe.
+     Maven reads this file and downloads everything you need
+     from the internet automatically.
+     
+     You NEVER have to manually download Spring JAR files.
+     Just add a dependency here and Maven handles the rest.
+     ============================================================ -->
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ══════════════════════════════════════════════════════
+         PARENT: Spring Boot's parent project
+         This imports ALL of Spring Boot's default settings.
+         Think of it as inheriting from a well-organized parent.
+         ══════════════════════════════════════════════════════ -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.0</version>  <!-- Spring Boot version -->
+        <relativePath/>
+    </parent>
+
+    <!-- ══════════════════════════════════════════════════════
+         YOUR PROJECT'S IDENTITY
+         groupId   = Your organisation/company name (like a package)
+         artifactId = Your project's name
+         version   = Your project's current version
+         ══════════════════════════════════════════════════════ -->
+    <groupId>com.aptech</groupId>
+    <artifactId>spring-intro</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>spring-intro</name>
+    <description>My First Spring Application</description>
+
+    <!-- ══════════════════════════════════════════════════════
+         PROPERTIES: Settings/constants for this project
+         ══════════════════════════════════════════════════════ -->
+    <properties>
+        <java.version>17</java.version>  <!-- We use Java 17 -->
+    </properties>
+
+    <!-- ══════════════════════════════════════════════════════
+         DEPENDENCIES: The "shopping list"
+         Each <dependency> block is ONE library you need.
+         Maven downloads it automatically. No manual downloads!
+         ══════════════════════════════════════════════════════ -->
+    <dependencies>
+
+        <!-- Spring Web: Gives you Spring MVC + Tomcat web server
+             This single dependency brings in MANY things for you:
+             - Spring MVC (for building web pages and REST APIs)
+             - Tomcat (an embedded web server)
+             - Jackson (converts Java objects to JSON automatically)
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <!-- No <version> needed — Spring Boot parent handles that! -->
+        </dependency>
+
+        <!-- Spring Boot Test: For writing automated tests
+             You don't use this for building features —
+             it's only for testing your code works correctly.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>  <!-- Only available during testing -->
+        </dependency>
+
+        <!-- ↓ In future sessions, we will add more dependencies here ↓ -->
+        
+        <!-- Example of what Session 4 will add (don't add this yet!):
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        -->
+
+    </dependencies>
+
+    <!-- ══════════════════════════════════════════════════════
+         BUILD: How to package your application
+         The Spring Boot Maven Plugin lets you run your app
+         with a simple command: mvn spring-boot:run
+         ══════════════════════════════════════════════════════ -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
