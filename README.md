@@ -1,9 +1,9 @@
 # 🌱 Building Java Web Applications with Spring Framework
-### *An Aptech Certified Course — Taught for Understanding, Not Just Completion*
+
 
 ---
 
-> **Professor's Promise:** By the end of this course, you will not just *use* Spring — you will *understand* it. We will go slow, we will go deep, and we will make sure nobody gets left behind.
+> By the end of this course, you will not just *use* Spring, you will *understand* it. We will go slow, we will go deep, and we will make sure nobody gets left behind.
 
 ---
 
