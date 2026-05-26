@@ -6,6 +6,49 @@
 > ⏱️ **Estimated Time:** 1 – 2 hours at home
 > 📅 **Due:** Before Session 02 begins
 > 🎯 **Goal:** Reinforce Session 1 AND get a head start on Session 2 topics
+> 📤 **Submission:** Push your work to YOUR GitHub repository and share the link
+
+---
+
+## 📤 HOW TO SUBMIT YOUR ASSIGNMENT
+
+> This is important. Do not just do the work on your computer. You MUST push it to GitHub.
+> This is how real developers share their work — and it is how your instructor will review it.
+
+### Step-by-Step: Push Your Assignment to GitHub
+
+**1. First, create your own GitHub account** if you don't have one: https://github.com/signup
+
+**2. Create a new repository** on GitHub:
+   - Click **"+"** → **New repository**
+   - Name it: `spring-session-01-assignment`
+   - Set it to **Public** (so your instructor can see it)
+   - Click **Create repository**
+
+**3. Open your terminal/command prompt** and navigate to your project folder, then run:
+
+```bash
+# Step 1: Start tracking your project with Git
+git init
+
+# Step 2: Stage all your files
+git add .
+
+# Step 3: Save a snapshot (your first commit)
+git commit -m "Session 01 Assignment: Added personal endpoints"
+
+# Step 4: Connect to YOUR GitHub repo (paste your own URL here)
+git remote add origin https://github.com/YOUR-USERNAME/spring-session-01-assignment.git
+
+# Step 5: Push it live!
+git branch -M main
+git push -u origin main
+```
+
+**4. Copy your repository URL** and send it to your instructor.
+   It will look like: `https://github.com/your-username/spring-session-01-assignment`
+
+> ✅ **Your instructor will review your code directly on GitHub.** Make sure your endpoints work before pushing!
 
 ---
 
@@ -124,6 +167,9 @@ Spend 5–10 minutes Googling each of these. Just read for 2 minutes each — do
 - [ ] `my_notes.txt` with your Task A2 and A3 answers
 - [ ] At least 2 questions from the "Think About This" section
 - [ ] All 4 endpoints from Task A1 working in your browser
+- [ ] ✅ **Your GitHub repository link sent to the instructor**
+
+> ⚠️ **Assignment is not considered submitted until the GitHub link is shared.**
 
 ---
 
