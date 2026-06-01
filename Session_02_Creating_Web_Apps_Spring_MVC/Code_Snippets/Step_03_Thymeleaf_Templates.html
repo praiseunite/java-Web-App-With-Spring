@@ -1,0 +1,211 @@
+<!-- ============================================================
+     SNIPPET 03: Thymeleaf Templates — Progressive Build-Up
+     ============================================================
+     This file shows how a Thymeleaf HTML template grows.
+     Each version adds one new Thymeleaf concept.
+     
+     KEY RULE: Always add this namespace to your <html> tag:
+     xmlns:th="http://www.thymeleaf.org"
+     Without it, th: attributes will be treated as invalid HTML.
+     ============================================================ -->
+
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- VERSION 1: Static HTML (no Thymeleaf yet)               -->
+<!-- ──────────────────────────────────────────────────────── -->
+<!DOCTYPE html>
+<html>
+<head><title>Students</title></head>
+<body>
+    <h1>Students</h1>
+    <p>Alice Johnson — Spring MVC</p>
+    <p>Bob Martins   — Spring Boot</p>
+    <!-- Problem: hardcoded! Every time data changes, we edit HTML -->
+</body>
+</html>
+
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- VERSION 2: Add Thymeleaf namespace + th:text            -->
+<!-- ──────────────────────────────────────────────────────── -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!--         ↑ This "unlocks" all th: attributes             -->
+<head>
+    <!-- th:text replaces the tag's content with Model data -->
+    <title th:text="${pageTitle}">Default Title</title>
+    <!--                                   ↑
+         The text "Default Title" is a PLACEHOLDER.
+         When Spring renders this, it gets replaced with
+         whatever "pageTitle" is in the Model.
+         If you open the file directly in a browser (no Spring),
+         you'll see "Default Title" — that's intentional. -->
+</head>
+<body>
+    <h1 th:text="${pageTitle}">Students</h1>
+    <!--
+         Controller had: model.addAttribute("pageTitle", "Our Students")
+         Result in browser: <h1>Our Students</h1>
+    -->
+</body>
+</html>
+
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- VERSION 3: Add th:each to loop through a list           -->
+<!-- ──────────────────────────────────────────────────────── -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Students</title></head>
+<body>
+    <h1>Student List</h1>
+    
+    <!-- th:each = "for each item in the list, repeat this element" -->
+    <!-- Syntax: th:each="variableName : ${listName}"              -->
+    <ul>
+        <li th:each="student : ${students}">
+        <!--          ↑               ↑
+              new variable       the list from Model
+              (use any name)                                       -->
+
+            <!-- Access student properties with ${student.propertyName} -->
+            <span th:text="${student.name}">Name placeholder</span>
+            —
+            <span th:text="${student.course}">Course placeholder</span>
+        </li>
+    </ul>
+    
+    <!--
+    Controller had:
+        students.add(new Student(1, "Alice", "Spring MVC"))
+        students.add(new Student(2, "Bob",   "Spring Boot"))
+    
+    Result in browser:
+        • Alice — Spring MVC
+        • Bob   — Spring Boot
+    -->
+</body>
+</html>
+
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- VERSION 4: Add th:if for conditional display            -->
+<!-- ──────────────────────────────────────────────────────── -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Students</title></head>
+<body>
+    <!-- th:if="${condition}" — only shows element if condition is true -->
+    <p th:if="${students.isEmpty()}" style="color: orange;">
+        No students yet. Add some!
+    </p>
+    
+    <!-- th:if="${!condition}" — shows when condition is FALSE -->
+    <!-- The ! means NOT — so this shows when the list is NOT empty -->
+    <table th:if="${!students.isEmpty()}">
+        <tr th:each="student : ${students}">
+            <td th:text="${student.id}">0</td>
+            <td th:text="${student.name}">Name</td>
+        </tr>
+    </table>
+</body>
+</html>
+
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- VERSION 5: Complete students.html — production ready     -->
+<!-- ──────────────────────────────────────────────────────── -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Students</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px;
+               margin: 40px auto; padding: 0 20px; background: #f5f5f5; }
+        h1   { color: #2c3e50; border-bottom: 3px solid #27ae60; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse;
+                background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        th   { background: #2c3e50; color: white; padding: 12px 16px; text-align: left; }
+        td   { padding: 12px 16px; border-bottom: 1px solid #ecf0f1; }
+        tr:hover td { background: #f8f9fa; }
+        a    { color: #2980b9; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .badge { background:#27ae60; color:white; padding:3px 10px;
+                 border-radius:20px; font-size:13px; }
+        .btn   { background:#27ae60; color:white; padding:8px 16px;
+                 border-radius:5px; text-decoration:none; display:inline-block; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav style="margin-bottom:20px;">
+        <a href="/">🏠 Home</a> |
+        <a href="/students">Students</a> |
+        <a class="btn" href="/students/add">➕ Add Student</a>
+    </nav>
+
+    <!-- Page header -->
+    <h1>
+        🎓 <span th:text="${pageTitle}">Students</span>
+        <span class="badge" th:text="${totalCount} + ' enrolled'">0 enrolled</span>
+    </h1>
+
+    <!-- Empty state -->
+    <p th:if="${students.isEmpty()}" style="color:#e67e22; font-style:italic;">
+        No students are registered yet.
+        <a href="/students/add">Add the first one →</a>
+    </p>
+
+    <!-- Student table -->
+    <table th:if="${!students.isEmpty()}">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Email</th>
+                <th>Grade</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="student : ${students}">
+                <td th:text="${student.id}">1</td>
+                <td th:text="${student.name}">Name</td>
+                <td th:text="${student.course}">Course</td>
+                <td th:text="${student.email}">email@example.com</td>
+                <td>
+                    <span th:text="${student.grade}"
+                          style="font-weight:bold;">A</span>
+                </td>
+                <td>
+                    <!-- th:href builds a dynamic URL with the student's ID -->
+                    <!-- @{/students/{id}(id=${student.id})} -->
+                    <!-- If student.id = 3 → href="/students/3"            -->
+                    <a th:href="@{/students/{id}(id=${student.id})}">View →</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
+
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- THYMELEAF QUICK REFERENCE CARD                          -->
+<!--                                                          -->
+<!--  th:text="${key}"         → display model value         -->
+<!--  th:each="x : ${list}"   → loop through list           -->
+<!--  th:if="${condition}"     → show if true                -->
+<!--  th:unless="${condition}" → show if false (opposite)    -->
+<!--  th:href="@{/path}"       → static link                 -->
+<!--  th:href="@{/path/{v}(v=${var})}" → dynamic link        -->
+<!--  th:action="@{/url}"      → form action URL             -->
+<!--  th:value="${var}"        → set input value             -->
+<!--  th:class="${var}"        → dynamic CSS class           -->
+<!--  ${#strings.length(str)}  → string utility functions    -->
+<!--  ${students.size()}       → call Java methods on objects -->
+<!-- ──────────────────────────────────────────────────────── -->

@@ -1,0 +1,46 @@
+<!-- ============================================================
+     SNIPPET 01: OpenFeign Dependencies & Properties
+     ============================================================
+     These go into the NEW `course-service` project.
+     ============================================================ -->
+
+<!-- In pom.xml -->
+<dependencies>
+    <!-- Basic Web capability -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!-- 
+        Spring Cloud OpenFeign
+        This allows us to write Interfaces that act as REST clients,
+        abstracting away the complex HTTP connection code.
+    -->
+    <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-openfeign</artifactId>
+    </dependency>
+</dependencies>
+
+<!-- IMPORTANT: You also need the Spring Cloud BOM in your pom.xml -->
+<!-- (Spring Initializr adds this automatically if you select OpenFeign) -->
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-dependencies</artifactId>
+            <version>${spring-cloud.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+
+
+<!-- ============================================================
+     In application.properties (course-service)
+     ============================================================ -->
+# Run on 8082 so it doesn't conflict with student-service on 8080
+server.port=8082
+spring.application.name=course-service

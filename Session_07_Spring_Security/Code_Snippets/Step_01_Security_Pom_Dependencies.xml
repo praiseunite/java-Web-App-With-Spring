@@ -1,0 +1,56 @@
+<!-- ============================================================
+     SNIPPET 01: pom.xml — Spring Security Dependencies
+     ============================================================
+     Two dependencies needed:
+     1. spring-boot-starter-security → the security framework
+     2. thymeleaf-extras-springsecurity6 → sec:authorize in HTML
+     ============================================================ -->
+
+<dependencies>
+
+    <!-- EXISTING DEPENDENCIES (already in your project) -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-thymeleaf</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-validation</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>com.mysql</groupId>
+        <artifactId>mysql-connector-j</artifactId>
+        <scope>runtime</scope>
+    </dependency>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!-- NEW: Spring Security                                 -->
+    <!-- Adds: Filter Chain, AuthenticationManager,          -->
+    <!--       BCryptPasswordEncoder, UserDetailsService      -->
+    <!-- Effect: Locks your ENTIRE app behind login!          -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-security</artifactId>
+    </dependency>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!-- NEW: Thymeleaf Security Dialect                      -->
+    <!-- Adds: sec:authorize and sec:authentication           -->
+    <!--       attributes in your HTML templates              -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <dependency>
+        <groupId>org.thymeleaf.extras</groupId>
+        <artifactId>thymeleaf-extras-springsecurity6</artifactId>
+        <!-- No version needed — Spring Boot manages it -->
+    </dependency>
+
+</dependencies>

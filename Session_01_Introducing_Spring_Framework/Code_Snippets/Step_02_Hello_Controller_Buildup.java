@@ -8,7 +8,7 @@
 // Each block builds on the one above it.
 // ============================================================
 
-package com.aptech.springintro;
+package com.aptech.springintro.controller;
 
 
 // ──────────────────────────────────────────────

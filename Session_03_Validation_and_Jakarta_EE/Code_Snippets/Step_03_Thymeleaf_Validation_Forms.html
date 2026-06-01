@@ -1,0 +1,285 @@
+<!-- ============================================================
+     SNIPPET 03: Thymeleaf Form with Validation Error Display
+     ============================================================
+     Key Thymeleaf concepts for validation:
+
+     th:object="${student}"    → binds the form to the Student object
+     th:field="*{name}"       → binds input to student.name field
+                                (sets id, name, AND value automatically)
+     *{name}                  → shorthand for ${student.name}
+                                (works only inside th:object form)
+     th:errors="*{name}"      → shows the validation error for 'name'
+     #fields.hasErrors('name')→ returns true if 'name' has errors
+     #fields.hasAnyErrors()   → true if ANY field has errors
+     #fields.allErrors()      → list of all error messages
+     ============================================================ -->
+
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- VERSION 1: Minimal form with basic error display        -->
+<!-- ──────────────────────────────────────────────────────── -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Add Student</title></head>
+<body>
+    <!-- th:object binds the form to the "student" model attribute -->
+    <form th:action="@{/students/add}" th:object="${student}" method="post">
+
+        <!-- Name field -->
+        <input type="text" th:field="*{name}" placeholder="Name">
+        <!-- th:field="*{name}" is equivalent to:
+             id="name" name="name" th:value="${student.name}"
+             All three in one! -->
+
+        <!-- Error for name — only appears if @NotBlank/@Size fails -->
+        <span th:if="${#fields.hasErrors('name')}"
+              th:errors="*{name}"
+              style="color:red">
+        </span>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
+
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- VERSION 2: Error summary box at top + inline errors     -->
+<!-- ──────────────────────────────────────────────────────── -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Add Student</title></head>
+<body>
+    <form th:action="@{/students/add}" th:object="${student}" method="post">
+
+        <!-- Global error summary — shows ALL errors in one box at top -->
+        <!-- Only renders when there is at least one error -->
+        <div th:if="${#fields.hasAnyErrors()}"
+             style="background:#fff3f3; border:2px solid #e74c3c;
+                    padding:12px; border-radius:6px; margin-bottom:16px;">
+            <strong style="color:#c0392b;">Please fix these errors:</strong>
+            <ul style="color:#e74c3c; margin:8px 0 0 16px;">
+                <!-- Loop through ALL errors and list them -->
+                <li th:each="err : ${#fields.allErrors()}"
+                    th:text="${err}">
+                    Error message
+                </li>
+            </ul>
+        </div>
+
+        <!-- Name field with inline error -->
+        <div>
+            <label>Name:</label>
+            <input type="text"
+                   th:field="*{name}"
+                   th:class="${#fields.hasErrors('name')} ? 'error-input' : ''"
+                   placeholder="Enter name">
+            <span th:if="${#fields.hasErrors('name')}"
+                  th:errors="*{name}"
+                  style="color:red; font-size:12px; display:block">
+            </span>
+        </div>
+
+        <!-- Email field with inline error -->
+        <div>
+            <label>Email:</label>
+            <input type="text"
+                   th:field="*{email}"
+                   th:class="${#fields.hasErrors('email')} ? 'error-input' : ''"
+                   placeholder="Enter email">
+            <span th:if="${#fields.hasErrors('email')}"
+                  th:errors="*{email}"
+                  style="color:red; font-size:12px; display:block">
+            </span>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
+
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- VERSION 3: Complete production form (full styling)      -->
+<!-- Save as: src/main/resources/templates/add-student.html  -->
+<!-- ──────────────────────────────────────────────────────── -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Student — Spring Portal</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eef2f7;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .container { width: 100%; max-width: 560px; }
+        h1 { color: #2c3e50; margin-bottom: 24px; font-size: 24px; }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .error-summary {
+            background: #fff5f5;
+            border: 1.5px solid #fc8181;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 24px;
+        }
+        .error-summary strong { color: #c53030; display: block; margin-bottom: 6px; }
+        .error-summary ul { color: #e53e3e; padding-left: 20px; }
+        .error-summary li { margin: 3px 0; font-size: 13px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; color: #4a5568; margin-bottom: 6px; font-size: 14px; }
+        .required { color: #e53e3e; margin-left: 3px; }
+        input[type="text"], input[type="email"], select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #2d3748;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: white;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #48bb78;
+            box-shadow: 0 0 0 3px rgba(72,187,120,0.15);
+        }
+        /* Red border on invalid fields */
+        .input-error {
+            border-color: #fc8181 !important;
+            background: #fff5f5 !important;
+        }
+        .input-error:focus {
+            box-shadow: 0 0 0 3px rgba(252,129,129,0.2) !important;
+        }
+        /* Inline error message */
+        .field-error-msg {
+            display: block;
+            color: #c53030;
+            font-size: 12px;
+            margin-top: 5px;
+            padding: 4px 10px;
+            background: #fff5f5;
+            border-left: 3px solid #fc8181;
+            border-radius: 0 4px 4px 0;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            margin-top: 8px;
+        }
+        .btn-submit:hover  { opacity: 0.92; }
+        .btn-submit:active { transform: scale(0.99); }
+        .back-link { display: block; text-align: center; margin-top: 16px; color: #718096; font-size: 14px; text-decoration: none; }
+        .back-link:hover { color: #2d3748; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>➕ Enrol New Student</h1>
+
+    <div class="card">
+        <!-- Global error summary box -->
+        <div class="error-summary" th:if="${#fields.hasAnyErrors()}">
+            <strong>⚠️ Please correct the following errors:</strong>
+            <ul>
+                <li th:each="err : ${#fields.allErrors()}" th:text="${err}">error</li>
+            </ul>
+        </div>
+
+        <form th:action="@{/students/add}" th:object="${student}" method="post">
+
+            <!-- Name -->
+            <div class="form-group">
+                <label>Full Name <span class="required">*</span></label>
+                <input type="text"
+                       th:field="*{name}"
+                       th:class="${#fields.hasErrors('name')} ? 'input-error' : ''"
+                       placeholder="e.g. Alice Johnson">
+                <span class="field-error-msg"
+                      th:if="${#fields.hasErrors('name')}"
+                      th:errors="*{name}">name error</span>
+            </div>
+
+            <!-- Course -->
+            <div class="form-group">
+                <label>Course <span class="required">*</span></label>
+                <input type="text"
+                       th:field="*{course}"
+                       th:class="${#fields.hasErrors('course')} ? 'input-error' : ''"
+                       placeholder="e.g. Spring MVC">
+                <span class="field-error-msg"
+                      th:if="${#fields.hasErrors('course')}"
+                      th:errors="*{course}">course error</span>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label>Email Address <span class="required">*</span></label>
+                <input type="text"
+                       th:field="*{email}"
+                       th:class="${#fields.hasErrors('email')} ? 'input-error' : ''"
+                       placeholder="e.g. alice@school.com">
+                <span class="field-error-msg"
+                      th:if="${#fields.hasErrors('email')}"
+                      th:errors="*{email}">email error</span>
+            </div>
+
+            <!-- Grade -->
+            <div class="form-group">
+                <label>Grade <span class="required">*</span></label>
+                <select th:field="*{grade}"
+                        th:class="${#fields.hasErrors('grade')} ? 'input-error' : ''">
+                    <option value="">-- Select Grade --</option>
+                    <option value="A">A — Excellent</option>
+                    <option value="B">B — Good</option>
+                    <option value="C">C — Average</option>
+                    <option value="D">D — Below Average</option>
+                    <option value="F">F — Fail</option>
+                </select>
+                <span class="field-error-msg"
+                      th:if="${#fields.hasErrors('grade')}"
+                      th:errors="*{grade}">grade error</span>
+            </div>
+
+            <button type="submit" class="btn-submit">Enrol Student</button>
+        </form>
+    </div>
+
+    <a href="/students" class="back-link">← Back to Student List</a>
+</div>
+</body>
+</html>
+
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- THYMELEAF VALIDATION CHEAT SHEET                         -->
+<!--                                                          -->
+<!-- th:object="${bean}"           → bind form to bean        -->
+<!-- th:field="*{fieldName}"       → bind input (sets id,     -->
+<!--                                  name, value)            -->
+<!-- th:errors="*{fieldName}"      → show field's errors      -->
+<!-- #fields.hasErrors('field')    → check if field has error -->
+<!-- #fields.hasAnyErrors()        → any errors at all?       -->
+<!-- #fields.allErrors()           → list of all errors       -->
+<!-- th:class="${...} ? 'a' : 'b'  → conditional CSS class    -->
+<!-- ──────────────────────────────────────────────────────── -->

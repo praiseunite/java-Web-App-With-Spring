@@ -1,0 +1,38 @@
+// ============================================================
+// SNIPPET 01: pom.xml for Spring WebFlux
+// ============================================================
+// KEY DIFFERENCE from Spring MVC:
+// spring-boot-starter-WEB      → Tomcat (Blocking)
+// spring-boot-starter-WEBFLUX  → Netty  (Non-Blocking)
+// ============================================================
+<dependencies>
+
+    <!-- 1. SPRING WEBFLUX (replaces spring-boot-starter-web) -->
+    <!-- Brings in: Netty server, Project Reactor, Reactive HTTP client (WebClient) -->
+    <!-- DO NOT add spring-boot-starter-web alongside this! They conflict. -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-webflux</artifactId>
+    </dependency>
+
+    <!-- 2. DEVTOOLS (optional, auto-restarts app on save) -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-devtools</artifactId>
+        <scope>runtime</scope>
+        <optional>true</optional>
+    </dependency>
+
+    <!-- 3. TEST (included by default) -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-test</artifactId>
+        <scope>test</scope>
+    </dependency>
+    <dependency>
+        <groupId>io.projectreactor</groupId>
+        <artifactId>reactor-test</artifactId>
+        <scope>test</scope>
+    </dependency>
+
+</dependencies>
